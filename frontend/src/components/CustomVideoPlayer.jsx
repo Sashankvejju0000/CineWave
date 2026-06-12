@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Play, Pause, Volume2, VolumeX, Maximize, Settings } from 'lucide-react';
+import QualitySelector from './QualitySelector';
 
 export default function CustomVideoPlayer({ videoUrl, videoId }) {
   const videoRef = useRef(null);
@@ -187,6 +188,9 @@ export default function CustomVideoPlayer({ videoUrl, videoId }) {
 
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', position: 'relative' }}>
             
+            {/* Quality Selector Component */}
+            <QualitySelector onQualityChange={(q) => setQuality(q)} />
+
             {/* Settings Gear */}
             <button onClick={() => setShowSettings(!showSettings)} style={btnStyle}>
               <Settings size={20} className={showSettings ? "spin" : ""} />
@@ -207,19 +211,7 @@ export default function CustomVideoPlayer({ videoUrl, videoId }) {
                 gap: '1rem',
                 zIndex: 10
               }}>
-                <div>
-                  <h4 style={{ color: 'gray', fontSize: '0.8rem', marginBottom: '0.5rem', textTransform: 'uppercase' }}>Quality</h4>
-                  {['4K', '1080p', '720p', '480p'].map(q => (
-                    <div 
-                      key={q} 
-                      onClick={() => setQuality(q)}
-                      style={{ padding: '4px 0', cursor: 'pointer', color: quality === q ? 'var(--primary)' : 'white', fontSize: '0.9rem' }}
-                    >
-                      {q} {quality === q && '✓'}
-                    </div>
-                  ))}
-                </div>
-                <div style={{ borderTop: '1px solid #333', paddingTop: '0.5rem' }}>
+                <div style={{ borderBottom: '1px solid #333', paddingBottom: '0.5rem' }}>
                   <h4 style={{ color: 'gray', fontSize: '0.8rem', marginBottom: '0.5rem', textTransform: 'uppercase' }}>Subtitles</h4>
                   {['Off', 'English', 'Spanish'].map(s => (
                     <div 

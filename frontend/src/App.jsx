@@ -12,6 +12,9 @@ import UploadStudio from './pages/UploadStudio';
 import MyLibrary from './pages/MyLibrary';
 import CreatorProfile from './pages/CreatorProfile';
 import Search from './pages/Search';
+import MyPlaylists from './pages/MyPlaylists';
+import Settings from './pages/Settings';
+import Notifications from './pages/Notifications';
 
 // Protected Route Wrapper Component
 function ProtectedRoute({ children, requiredRole }) {
@@ -104,6 +107,36 @@ function AppContent() {
 
           <Route path="/search" element={<Search />} />
           <Route path="/creator/:username" element={<CreatorProfile />} />
+          
+          {/* Playlists */}
+          <Route 
+            path="/playlists" 
+            element={
+              <ProtectedRoute>
+                <MyPlaylists />
+              </ProtectedRoute>
+            } 
+          />
+          
+          {/* Settings */}
+          <Route 
+            path="/settings" 
+            element={
+              <ProtectedRoute>
+                <Settings />
+              </ProtectedRoute>
+            } 
+          />
+          
+          {/* Notifications */}
+          <Route 
+            path="/notifications" 
+            element={
+              <ProtectedRoute>
+                <Notifications />
+              </ProtectedRoute>
+            } 
+          />
 
           {/* Catch-all redirects to Dashboard */}
           <Route path="*" element={<Navigate to="/" replace />} />

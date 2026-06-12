@@ -13,6 +13,10 @@ const interactionRoutes = require('./routes/interactionRoutes');
 const libraryRoutes = require('./routes/libraryRoutes');
 const creatorRoutes = require('./routes/creatorRoutes');
 const analyticsRoutes = require('./routes/analyticsRoutes');
+const playlistRoutes = require('./routes/playlistRoutes');
+const preferencesRoutes = require('./routes/preferencesRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
+const moderationRoutes = require('./routes/moderationRoutes');
 const { csrfSynchronisedProtection } = require('./middleware/csrfMiddleware');
 
 const app = express();
@@ -45,8 +49,12 @@ app.use('/api/v1/profiles', csrfSynchronisedProtection, profileRoutes);
 app.use('/api/v1/videos', csrfSynchronisedProtection, videoRoutes);
 app.use('/api/v1', csrfSynchronisedProtection, interactionRoutes);
 app.use('/api/v1/library', csrfSynchronisedProtection, libraryRoutes);
+app.use('/api/v1/playlists', csrfSynchronisedProtection, playlistRoutes);
+app.use('/api/v1/preferences', csrfSynchronisedProtection, preferencesRoutes);
+app.use('/api/v1/notifications', csrfSynchronisedProtection, notificationRoutes);
 app.use('/api/v1/creators', csrfSynchronisedProtection, creatorRoutes);
 app.use('/api/v1/analytics', csrfSynchronisedProtection, analyticsRoutes);
+app.use('/api/v1/moderation', csrfSynchronisedProtection, moderationRoutes);
 
 // Base health check
 app.get('/', (req, res) => {

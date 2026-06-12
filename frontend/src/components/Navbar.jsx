@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { LogOut, User, Video, ShieldAlert, Search } from 'lucide-react';
+import { LogOut, User, Video, ShieldAlert, Search, Bell, Settings as SettingsIcon, List } from 'lucide-react';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [notificationCount, setNotificationCount] = useState(0);
 
   const handleLogout = async () => {
     await logout();
@@ -55,6 +56,26 @@ export default function Navbar() {
               {/* My Library Link */}
               <Link to="/library" style={styles.navLink}>
                 My Library
+              
+              {/* Playlists Link */}
+              <Link to="/playlists" style={styles.navLink} title="My Playlists">
+                <List size={20} color="white" />
+              </Link>
+              
+              {/* Notifications */}
+              <div style={styles.notificationContainer}>
+                <Link to="/notifications" style={styles.navLink} title="Notifications">
+                  <Bell size={20} color="white" />
+                  {notificationCount > 0 && (
+                    <span style={styles.notificationBadge}>{notificationCount}</span>
+                  )}
+                </Link>
+              </div>
+              
+              {/* Settings Link */}
+              <Link to="/settings" style={styles.navLink} title="Settings">
+                <SettingsIcon size={20} color="white" />
+              </Link>
               </Link>
 
               {/* Admin Portal Shortcut */}
@@ -249,5 +270,26 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '1rem'
+  },
+  notificationContainer: {
+    position: 'relative',
+    display: 'flex',
+    alignItems: 'center'
+  },
+  notificationBadge: {
+    position: 'absolute',
+    top: '-6px',
+    right: '-8px',
+    backgroundColor: '#dc2626',
+    color: 'white',
+    borderRadius: '50%',
+    width: '18px',
+    height: '18px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontSize: '0.7rem',
+    fontWeight: 'bold',
+    border: '2px solid var(--bg-primary)'
   }
 };
