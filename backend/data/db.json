@@ -32,9 +32,9 @@
       "verification_token": null,
       "failed_login_attempts": 0,
       "lockout_until": null,
-      "last_login": "2026-06-12T13:20:57.073Z",
+      "last_login": "2026-06-12T14:53:25.164Z",
       "created_at": "2026-06-12T12:32:37.377Z",
-      "updated_at": "2026-06-12T13:20:57.079Z"
+      "updated_at": "2026-06-12T14:53:25.175Z"
     }
   ],
   "profiles": [
@@ -145,6 +145,26 @@
       "details": "{\"role\":\"user\"}",
       "ip_address": "::1",
       "created_at": "2026-06-12T13:20:57.091Z"
+    },
+    {
+      "id": "60613e96-96dd-4c73-9b16-f9fc1d328465",
+      "user_id": "3169ab63-86f2-49c2-8fc7-5a15c57a2c61",
+      "action": "USER_LOGOUT",
+      "resource_type": "users",
+      "resource_id": "3169ab63-86f2-49c2-8fc7-5a15c57a2c61",
+      "details": null,
+      "ip_address": "::1",
+      "created_at": "2026-06-12T14:53:06.219Z"
+    },
+    {
+      "id": "3143c0c9-d0ba-4e74-9345-7a5f33d30b3c",
+      "user_id": "3169ab63-86f2-49c2-8fc7-5a15c57a2c61",
+      "action": "USER_LOGIN",
+      "resource_type": "users",
+      "resource_id": "3169ab63-86f2-49c2-8fc7-5a15c57a2c61",
+      "details": "{\"role\":\"user\"}",
+      "ip_address": "::1",
+      "created_at": "2026-06-12T14:53:25.208Z"
     }
   ],
   "videos": [
